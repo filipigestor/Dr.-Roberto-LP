@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     KÊS ASSESSORIA · LANDING PAGE DE CAMPANHA  ·  rota /clinicas
+     Página ISOLADA. Não herda scripts globais do site institucional.
+     Todo o tracking desta página está no bloco KES_CONFIG abaixo.
+     ============================================================ -->
+
+<title>Assessoria de Gestão para Clínicas | KÊS Assessoria</title>
+<meta name="description" content="A KÊS Assessoria estrutura a gestão da sua clínica, organiza processos e aumenta a lucratividade com previsibilidade. +150 clínicas atendidas. Fale com um especialista.">
+
+<!-- Página de tráfego pago: fora do índice orgânico. Para indexar, troque por: index, follow -->
+<meta name="robots" content="noindex, nofollow">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="KÊS Assessoria">
+<meta property="og:title" content="Mais gestão. Mais lucratividade. Mais tempo para cuidar.">
+<meta property="og:description" content="Assessoria especializada para clínicas de estética, odontologia e dermatologia. Gestão financeira, processos e resultados com previsibilidade.">
+<meta property="og:url" content="https://kesassessoria.com.br/clinicas">
+<meta property="og:image" content="https://kesassessoria.com.br/clinicas/og-clinicas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="canonical" href="https://kesassessoria.com.br/clinicas">
+
+<!-- ============================================================
+     1) CONFIG — TROQUE APENAS AQUI
+     ============================================================ -->
+<script>
+window.KES_CONFIG = {
+  /* WhatsApp: só números, com DDI 55. Ex.: 5513996662874 */
+  WHATSAPP_NUMBER : '5513996662874',
+  WHATSAPP_MESSAGE: 'Olá, vi a página e quero falar sobre a gestão da minha clínica.',
+
+  /* Link do agendamento (Calendly, RD Station, formulário...) */
+  SCHEDULING_URL  : 'https://calendly.com/SEU-USUARIO/diagnostico-gratuito',
+
+  /* Meta Pixel EXCLUSIVO desta LP. Deixe '' para desligar. */
+  META_PIXEL_ID   : 'PIXEL_ID',
+
+  /* GTM EXCLUSIVO desta LP. Deixe '' para desligar. */
+  GTM_ID          : 'GTM-XXXXXXX'
+};
+</script>
+
+<!-- ============================================================
+     2) TRACKING ISOLADO — Meta Pixel + GTM só desta rota
+     Só dispara quando o ID real for preenchido acima.
+     ============================================================ -->
+<script>
+(function () {
+  var C = window.KES_CONFIG;
+  var pixelOn = !!C.META_PIXEL_ID && C.META_PIXEL_ID !== 'PIXEL_ID';
+  var gtmOn   = !!C.GTM_ID && C.GTM_ID.indexOf('XXXX') === -1;
+
+  window.dataLayer = window.dataLayer || [];
+
+  /* --- Meta Pixel --- */
+  if (pixelOn) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+    (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', C.META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  /* --- Google Tag Manager --- */
+  if (gtmOn) {
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+    j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',C.GTM_ID);
+  }
+
+  /* --- Helper único de evento (seguro se o pixel estiver off) --- */
+  window.kesTrack = function (eventName, params) {
+    params = params || {};
+    try { if (window.fbq) {
+      if (eventName === 'Lead') fbq('track', 'Lead', params);
+      else fbq('trackCustom', eventName, params);
+    } } catch (e) {}
+    try { window.dataLayer.push(Object.assign({ event: 'kes_' + eventName.toLowerCase() }, params)); } catch (e) {}
+  };
+})();
+</script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0d0d'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23c9a56a'%3EK%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --bg:#0d0d0d;
+  --bg-2:#12100d;
+  --bg-3:#1a1512;
+  --panel:#161310;
+  --gold:#c9a56a;
+  --gold-2:#d4b483;
+  --gold-dim:rgba(201,165,106,.16);
+  --line:rgba(201,165,106,.15);
+  --text:#f1ece4;
+  --muted:#a99f91;
+  --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.14;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.gold{color:var(--gold)}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+section{position:relative}
+
+/* acessibilidade */
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--gold);color:#0d0d0d;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ================= BOTÕES ================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:16px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  transition:transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+  text-align:center;line-height:1.2;
+}
+.btn svg{flex:none}
+.btn-gold{background:var(--gold);color:#14100b;box-shadow:0 10px 30px -12px rgba(201,165,106,.55)}
+.btn-gold:hover{background:var(--gold-2);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(241,236,228,.28);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2);transform:translateY(-2px)}
+.btn-sm{padding:12px 20px;font-size:11.5px}
+
+/* ================= HEADER ================= */
+.hdr{
+  position:sticky;top:0;z-index:80;
+  background:rgba(13,13,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(201,165,106,.12);
+}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:var(--wrap);margin:0 auto}
+.logo{display:flex;flex-direction:column;line-height:1;gap:4px}
+.logo b{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.1em;color:#f5f0e8}
+.logo span{font-size:8.5px;letter-spacing:.42em;color:var(--gold);font-weight:500}
+.nav{display:none;align-items:center;gap:30px}
+.nav a{font-size:12px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:#bdb4a7;transition:color .2s}
+.nav a:hover{color:var(--gold)}
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:none;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.burger i{display:block;height:1.5px;background:var(--gold);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.hdr .btn-gold{display:none}
+.mnav{display:none;flex-direction:column;gap:2px;padding:10px 20px 22px;border-top:1px solid var(--line);background:rgba(13,13,13,.98)}
+.mnav.open{display:flex}
+.mnav a{padding:13px 4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#cfc6b8;border-bottom:1px solid rgba(255,255,255,.05)}
+.mnav .btn{margin-top:16px}
+
+/* ================= HERO ================= */
+.hero{background:
+  radial-gradient(900px 620px at 78% 18%, rgba(201,165,106,.14), transparent 60%),
+  linear-gradient(180deg,#0d0d0d 0%,#12100d 62%,#0d0d0d 100%);
+  padding:52px 0 0;overflow:hidden}
+.tag{
+  display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 12px;border:1px solid var(--line);
+  border-radius:999px;background:rgba(201,165,106,.06);
+  font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2)
+}
+h1{font-size:clamp(38px,10.5vw,64px);margin:24px 0 0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{margin-top:22px;color:#c4bcaf;font-size:16.5px;line-height:1.72;max-width:470px;font-weight:300}
+.hero-cta{display:flex;flex-direction:column;gap:12px;margin-top:34px}
+.hero-media{position:relative;margin-top:46px}
+
+/* card de resultados */
+.statcard{
+  background:linear-gradient(160deg,rgba(28,23,18,.97),rgba(15,13,11,.97));
+  border:1px solid var(--line);border-radius:16px;padding:26px 24px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9);
+}
+.statcard h3{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;line-height:1.6}
+.statcard ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.statcard li+li{border-left:1px solid rgba(201,165,106,.14);padding-left:14px}
+.statcard .n{font-family:var(--serif);font-size:clamp(26px,7vw,34px);color:#fff;line-height:1;display:block}
+.statcard .l{display:block;margin-top:9px;font-size:10px;line-height:1.45;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.statcard .l b{color:#e5ddd0;font-weight:600;display:block}
+
+/* selos de autoridade */
+.seals{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:46px;border-top:1px solid rgba(255,255,255,.07)}
+.seal{display:flex;align-items:center;gap:12px;padding:22px 14px 22px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.seal:nth-child(odd){border-right:1px solid rgba(255,255,255,.05);padding-right:14px}
+.seal:nth-child(even){padding-left:16px}
+.seal p{font-size:10.5px;line-height:1.5;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.seal p b{display:block;color:#e8e0d3;font-weight:600}
+
+/* ================= LOGOS ================= */
+.logos{background:var(--bg-2);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);padding:44px 0}
+.kicker{font-family:var(--sans);text-align:center;font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+.logo-row{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 16px;align-items:center}
+.clogo{display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.62;transition:opacity .3s}
+.clogo:hover{opacity:1}
+.clogo b{font-family:var(--serif);font-size:16px;font-weight:500;color:#efe8db;letter-spacing:.01em;text-align:center;line-height:1.2}
+.clogo span{font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+
+/* ================= TÍTULOS DE SEÇÃO ================= */
+.sec{padding:74px 0}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h2{font-size:clamp(27px,7.5vw,40px)}
+h2 .sub{display:block;color:var(--gold)}
+.lead{margin-top:18px;color:#b6ada0;font-size:15.5px;line-height:1.75;font-weight:300;max-width:520px}
+
+/* ================= DORES ================= */
+.pains{background:var(--bg);position:relative}
+.pain-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:38px}
+.pain{display:flex;gap:16px;padding:22px 20px;border:1px solid rgba(255,255,255,.055);border-radius:14px;background:rgba(255,255,255,.012);transition:border-color .3s,background .3s}
+.pain:hover{border-color:var(--line);background:rgba(201,165,106,.035)}
+.ico{
+  flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(201,165,106,.06);display:flex;align-items:center;justify-content:center;color:var(--gold)
+}
+.pain h3{font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.4;color:#efe8dc;margin-bottom:8px}
+.pain h3 span{color:var(--gold)}
+.pain p{font-size:13.5px;line-height:1.65;color:var(--muted);font-weight:300}
+
+/* imagem ambiente */
+.amb{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(201,165,106,.13);margin-top:40px}
+.amb-svg{width:100%;height:auto;display:block}
+.ph-tag{position:absolute;left:12px;bottom:12px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,165,106,.62);background:rgba(0,0,0,.55);border:1px solid rgba(201,165,106,.2);padding:5px 9px;border-radius:99px}
+
+/* ================= SOLUÇÕES ================= */
+.sol{background:var(--bg-2);border-top:1px solid rgba(255,255,255,.05)}
+.sol-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:36px}
+.pill-card{border:1px solid rgba(255,255,255,.06);background:linear-gradient(170deg,rgba(255,255,255,.028),rgba(255,255,255,.005));border-radius:16px;padding:28px 22px;text-align:center;transition:transform .3s,border-color .3s}
+.pill-card:hover{transform:translateY(-4px);border-color:var(--line)}
+.pill-card .ico{margin:0 auto 18px;width:52px;height:52px}
+.pill-card h3{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#f0e9dd;line-height:1.6}
+.pill-card p{margin-top:12px;font-size:13px;line-height:1.65;color:var(--muted);font-weight:300}
+.hilite{display:flex;align-items:flex-start;gap:12px;margin-top:26px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(201,165,106,.05);font-size:13.5px;line-height:1.6;color:#cdc4b6;font-weight:300}
+.hilite b{color:var(--gold-2);font-weight:600}
+
+/* ================= RESULTADOS ================= */
+.res{background:var(--bg)}
+.res-panel{margin-top:34px;background:linear-gradient(150deg,#191512,#100e0c);border:1px solid var(--line);border-radius:18px;padding:34px 24px;display:grid;grid-template-columns:1fr;gap:30px}
+.res-item{display:flex;align-items:center;gap:16px}
+.res-item .n{font-family:var(--serif);font-size:clamp(32px,9vw,42px);color:#fff;line-height:1}
+.res-item p{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:6px}
+
+/* ================= DEPOIMENTOS ================= */
+.dep{background:var(--bg-2);border-top:1px solid rgba(255,255,255,.05)}
+.dep-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px}
+.quote{border:1px solid rgba(255,255,255,.07);background:linear-gradient(170deg,rgba(255,255,255,.03),rgba(255,255,255,.008));border-radius:16px;padding:26px 22px}
+.quote .qm{font-family:var(--serif);font-size:40px;color:var(--gold);line-height:.6;display:block;margin-bottom:16px;opacity:.75}
+.quote p{font-size:14.5px;line-height:1.72;color:#ddd4c6;font-weight:300}
+.quote p em{font-style:normal;color:var(--gold-2)}
+.who{display:flex;align-items:center;gap:13px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,165,106,.55);background:radial-gradient(circle at 35% 30%,#3a3025,#1a1512);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:var(--gold-2)}
+.who b{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f0e9dd}
+.who span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+
+/* ================= CTA FINAL ================= */
+.cta{background:var(--bg-3);border-top:1px solid var(--line);overflow:hidden}
+.cta-in{padding:70px 0}
+.cta h2{font-size:clamp(29px,8.5vw,44px)}
+.cta .lead{max-width:440px}
+.cta-btns{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+
+/* ================= FOOTER ================= */
+.ft{background:#0a0a0a;border-top:1px solid rgba(255,255,255,.06);padding:38px 0}
+.ft-in{display:flex;flex-direction:column;gap:26px;align-items:center;text-align:center}
+.ft-links{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.ft-links a{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#9a9186;transition:color .2s}
+.ft-links a:hover{color:var(--gold)}
+.ft small{font-size:11.5px;color:#6f6862;letter-spacing:.03em}
+
+/* botão flutuante mobile */
+.float{
+  position:fixed;left:16px;right:16px;bottom:16px;z-index:70;
+  opacity:0;visibility:hidden;transform:translateY(16px);transition:all .35s ease
+}
+.float.on{opacity:1;visibility:visible;transform:none}
+.float .btn{width:100%;box-shadow:0 16px 40px -12px rgba(0,0,0,.9),0 10px 30px -12px rgba(201,165,106,.5)}
+
+/* ================= REVEAL ================= */
+.js [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.js [data-rv].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js [data-rv]{opacity:1;transform:none;transition:none}
+  *{animation:none!important}
+}
+
+/* ================= BREAKPOINTS ================= */
+@media (min-width:600px){
+  .wrap{padding:0 32px}
+  .hdr-in{padding:16px 32px}
+  .hero-cta{flex-direction:row;flex-wrap:wrap}
+  .cta-btns{flex-direction:row;flex-wrap:wrap}
+  .logo-row{grid-template-columns:repeat(3,1fr);gap:30px 20px}
+  .pain-grid{grid-template-columns:1fr 1fr}
+  .sol-grid{grid-template-columns:1fr 1fr}
+  .res-panel{grid-template-columns:repeat(3,1fr);padding:38px 30px}
+  .res-item{flex-direction:column;align-items:flex-start}
+  .seals{grid-template-columns:repeat(4,1fr)}
+  .seal{border-right:1px solid rgba(255,255,255,.05)!important;padding:24px 16px!important}
+  .seal:first-child{padding-left:0!important}
+  .seal:last-child{border-right:none!important}
+  .float{left:auto;right:22px;bottom:22px}
+  .float .btn{width:auto}
+}
+@media (min-width:900px){
+  .sec{padding:96px 0}
+  .nav{display:flex}
+  .hdr .btn-gold{display:inline-flex}
+  .burger,.mnav{display:none!important}
+  .hero{padding:70px 0 0}
+  .hero-in{display:grid;grid-template-columns:1fr 1.06fr;gap:52px;align-items:center}
+  .hero-media{margin-top:0}
+  h1{font-size:clamp(48px,4.6vw,62px)}
+  .statcard{position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:270px}
+  .statcard ul{grid-template-columns:1fr;gap:22px}
+  .statcard li+li{border-left:0;padding-left:0;border-top:1px solid rgba(201,165,106,.14);padding-top:22px}
+  .logo-row{grid-template-columns:repeat(6,1fr)}
+  .two{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .two .amb{margin-top:0}
+  .sol-in{display:grid;grid-template-columns:.86fr 2.1fr;gap:44px;align-items:center}
+  .sol-in h2{font-size:clamp(26px,2.4vw,33px)}
+  .sol-grid{grid-template-columns:repeat(4,1fr);margin-top:0}
+  .res-in{display:grid;grid-template-columns:.86fr 2.1fr;gap:44px;align-items:center}
+  .res-panel{margin-top:0}
+  .dep-grid{grid-template-columns:repeat(3,1fr)}
+  .cta-in{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;padding:86px 0}
+  .ft-in{flex-direction:row;justify-content:space-between;text-align:left}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#hero">Ir para o conteúdo</a>
+
+<!-- GTM (noscript): ao preencher o GTM_ID real, descomente a linha abaixo e troque GTM-XXXXXXX
+<noscript><iframe title="gtm" src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+-->
+<!-- Meta Pixel (noscript): ao preencher o PIXEL_ID real, descomente e troque PIXEL_ID
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=PIXEL_ID&ev=PageView&noscript=1"></noscript>
+-->
+
+<!-- ==================== HEADER ==================== -->
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#hero" aria-label="KÊS Assessoria — início">
+      <b>KÊS</b><span>ASSESSORIA</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#sobre">Sobre nós</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a class="btn btn-gold btn-sm" data-wa data-cta="header" href="#" rel="noopener" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.24-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16 0 .38-.06.6.46.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.73 1.2 1.56 1.95 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.63.77 1.9.91.28.14.46.21.53.32.07.12.07.66-.17 1.34z"/></svg>
+      Falar com Especialista
+    </a>
+
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+
+  <nav class="mnav" id="mnav" aria-label="Navegação mobile">
+    <a href="#sobre">Sobre nós</a>
+    <a href="#solucoes">Soluções</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#contato">Contato</a>
+    <a class="btn btn-gold" data-wa data-cta="menu-mobile" href="#" rel="noopener" target="_blank">Falar com Especialista</a>
+  </nav>
+</header>
+
+<main id="hero">
+
+<!-- ==================== 1. HERO ==================== -->
+<section class="hero">
+  <div class="wrap hero-in">
+
+    <div data-rv>
+      <span class="tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>
+        Assessoria especializada para clínicas
+      </span>
+
+      <h1>Mais gestão.<br>Mais lucratividade.<br>Mais tempo para<br><em>cuidar.</em></h1>
+
+      <p class="hero-sub">A KÊS Assessoria estrutura a gestão da sua clínica, otimiza processos e aumenta seus lucros com previsibilidade e segurança.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-gold" data-wa data-cta="hero-whatsapp" href="#" rel="noopener" target="_blank">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.24-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16 0 .38-.06.6.46.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.73 1.2 1.56 1.95 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.63.77 1.9.91.28.14.46.21.53.32.07.12.07.66-.17 1.34z"/></svg>
+          Quero falar com especialista
+        </a>
+        <a class="btn btn-ghost" href="#solucoes">Conhecer soluções</a>
+      </div>
+    </div>
+
+    <div class="hero-media" data-rv>
+      <!-- PLACEHOLDER: troque este <svg> por <img src="assets/hero-especialista.jpg" alt="Especialista da KÊS Assessoria" width="900" height="1000" loading="eager" decoding="async"> -->
+      <div class="amb" style="margin-top:0">
+        <svg class="amb-svg" viewBox="0 0 900 820" role="img" aria-label="Foto de especialista em gestão de clínicas — imagem ilustrativa">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1d1813"/><stop offset=".55" stop-color="#120f0c"/><stop offset="1" stop-color="#0b0a09"/>
+            </linearGradient>
+            <radialGradient id="hglow" cx="62%" cy="26%" r="58%">
+              <stop offset="0" stop-color="#c9a56a" stop-opacity=".34"/><stop offset="1" stop-color="#c9a56a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d4b483" stop-opacity=".55"/><stop offset="1" stop-color="#d4b483" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="820" fill="url(#hg)"/>
+          <rect width="900" height="820" fill="url(#hglow)"/>
+          <g opacity=".5">
+            <rect x="120" y="0" width="3" height="640" fill="url(#beam)"/>
+            <rect x="255" y="0" width="2" height="540" fill="url(#beam)"/>
+            <rect x="700" y="0" width="3" height="700" fill="url(#beam)"/>
+            <rect x="812" y="0" width="2" height="580" fill="url(#beam)"/>
+          </g>
+          <ellipse cx="470" cy="800" rx="330" ry="90" fill="#c9a56a" opacity=".07"/>
+          <g opacity=".16" fill="none" stroke="#c9a56a" stroke-width="1.2">
+            <path d="M470 300c62 0 108 46 108 104 0 44-24 78-58 96 84 26 142 92 142 176v144H278V676c0-84 58-150 142-176-34-18-58-52-58-96 0-58 46-104 108-104z"/>
+          </g>
+          <text x="450" y="432" text-anchor="middle" font-family="Georgia,serif" font-size="74" fill="#c9a56a" opacity=".2" letter-spacing="10">KÊS</text>
+          <text x="450" y="466" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#c9a56a" opacity=".26" letter-spacing="11">ASSESSORIA</text>
+        </svg>
+        <span class="ph-tag">Placeholder · substituir por foto real</span>
+      </div>
+
+      <aside class="statcard" aria-label="Resultados médios">
+        <h3>Resultados que<br>geram impacto</h3>
+        <ul>
+          <li><span class="n gold">+37%</span><span class="l">Aumento médio no <b>faturamento</b></span></li>
+          <li><span class="n gold">−28%</span><span class="l">Redução de custos <b>operacionais</b></span></li>
+          <li><span class="n gold">+90%</span><span class="l">De clientes <b>satisfeitos</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="seals" data-rv>
+      <div class="seal">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9L9.6 7z"/></svg></span>
+        <p><b>Especialistas</b>em clínicas</p>
+      </div>
+      <div class="seal">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg></span>
+        <p><b>Mais de 150</b>clínicas atendidas</p>
+      </div>
+      <div class="seal">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <p><b>Foco em resultados</b>e performance</p>
+      </div>
+      <div class="seal">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 6-7"/><path d="M3 21h18"/></svg></span>
+        <p><b>Gestão com</b>previsibilidade</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. PROVA SOCIAL · LOGOS ==================== -->
+<section class="logos" aria-label="Clínicas que confiam na KÊS">
+  <div class="wrap" data-rv>
+    <p class="kicker">Clínicas que confiam na KÊS</p>
+    <div class="logo-row">
+      <div class="clogo"><b>Clínica Essence</b><span>Estética</span></div>
+      <div class="clogo"><b>Viver Bem</b><span>Instituto</span></div>
+      <div class="clogo"><b>Harmonia</b><span>Clínica</span></div>
+      <div class="clogo"><b>Plenitá</b><span>Clínica</span></div>
+      <div class="clogo"><b>Bellevie</b><span>Estética Avançada</span></div>
+      <div class="clogo"><b>Renove</b><span>Clínica</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. DORES ==================== -->
+<section class="sec pains" id="sobre">
+  <div class="wrap two">
+    <div data-rv>
+      <h2>Os desafios da sua clínica<span class="sub">nós entendemos.</span></h2>
+      <p class="lead">A rotina corrida, a equipe, os números e os processos podem tirar o foco do que realmente importa: o paciente.</p>
+
+      <div class="pain-grid">
+        <div class="pain">
+          <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <div>
+            <h3><span>Falta de controle financeiro</span></h3>
+            <p>Você não sabe exatamente quanto fatura, quanto gasta e quanto realmente sobra.</p>
+          </div>
+        </div>
+        <div class="pain">
+          <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 21l8.8-8.3a5 5 0 000-7.1z"/></svg></span>
+          <div>
+            <h3>Dificuldade em atrair e <span>fidelizar pacientes</span></h3>
+            <p>Marketing sem estratégia e experiência do paciente desconectada.</p>
+          </div>
+        </div>
+        <div class="pain">
+          <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v5h-5"/></svg></span>
+          <div>
+            <h3>Processos desorganizados <span>e retrabalho</span></h3>
+            <p>Agendamentos, prontuários, fluxos e equipe sem padrão geram ineficiência.</p>
+          </div>
+        </div>
+        <div class="pain">
+          <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <div>
+            <h3>Gestão que toma tempo <span>e energia</span></h3>
+            <p>Você acaba resolvendo tudo e não tem tempo para o estratégico.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLACEHOLDER: troque por <img src="assets/recepcao-clinica.jpg" alt="Recepção de clínica sofisticada" loading="lazy" decoding="async"> -->
+    <div class="amb" data-rv>
+      <svg class="amb-svg" viewBox="0 0 720 780" role="img" aria-label="Ambiente de recepção de clínica sofisticada — imagem ilustrativa">
+        <defs>
+          <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1712"/><stop offset="1" stop-color="#0c0b0a"/></linearGradient>
+          <radialGradient id="aglow" cx="50%" cy="34%" r="55%"><stop offset="0" stop-color="#c9a56a" stop-opacity=".26"/><stop offset="1" stop-color="#c9a56a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="720" height="780" fill="url(#ag)"/>
+        <rect width="720" height="780" fill="url(#aglow)"/>
+        <g stroke="#c9a56a" stroke-opacity=".22" fill="none" stroke-width="1.1">
+          <rect x="70" y="120" width="580" height="360" rx="4"/>
+          <path d="M70 480h580M110 480v220M610 480v220"/>
+          <rect x="230" y="560" width="260" height="14" rx="7"/>
+        </g>
+        <g fill="#c9a56a" opacity=".1"><rect x="86" y="150" width="6" height="300"/><rect x="628" y="150" width="6" height="300"/></g>
+        <text x="360" y="322" text-anchor="middle" font-family="Georgia,serif" font-size="62" fill="#c9a56a" opacity=".22" letter-spacing="9">KÊS</text>
+        <text x="360" y="352" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#c9a56a" opacity=".28" letter-spacing="10">ASSESSORIA</text>
+      </svg>
+      <span class="ph-tag">Placeholder · ambiente da clínica</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 4. SOLUÇÕES ==================== -->
+<section class="sec sol" id="solucoes">
+  <div class="wrap">
+    <div class="sol-in">
+      <div data-rv>
+        <h2>Como a KÊS transforma a gestão da sua clínica</h2>
+        <p class="lead">Soluções completas e personalizadas para levar sua clínica a um novo patamar.</p>
+      </div>
+
+      <div class="sol-grid" data-rv>
+        <article class="pill-card">
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20V8"/><path d="M2 20h20"/></svg></span>
+          <h3>Gestão<br>Financeira</h3>
+          <p>Controle total do financeiro, indicadores de desempenho e análise de lucratividade por procedimento.</p>
+        </article>
+        <article class="pill-card">
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.7 1.7 0 008.9 19a1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1A1.7 1.7 0 004.6 8.9a1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span>
+          <h3>Processos e<br>Organização</h3>
+          <p>Padronização de processos, fluxos eficientes e equipe alinhada para mais produtividade.</p>
+        </article>
+        <article class="pill-card">
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="3.2"/><path d="M22 20v-2a4 4 0 00-3-3.9M16.5 3.6a4 4 0 010 7"/></svg></span>
+          <h3>Marketing e<br>Experiência</h3>
+          <p>Estratégias para atrair e fidelizar pacientes, fortalecendo sua marca e autoridade.</p>
+        </article>
+        <article class="pill-card">
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M21 3l-6 6"/></svg></span>
+          <h3>Planejamento<br>Estratégico</h3>
+          <p>Metas claras, planejamento e acompanhamento contínuo para resultados consistentes.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="hilite" data-rv>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a56a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9L9.6 7z"/></svg>
+      <span><b>Assessoria próxima e personalizada:</b> soluções feitas sob medida para a realidade da sua clínica.</span>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:34px" data-rv>
+      <a class="btn btn-gold" data-wa data-cta="solucoes-whatsapp" href="#" rel="noopener" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.24-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16 0 .38-.06.6.46.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.73 1.2 1.56 1.95 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.63.77 1.9.91.28.14.46.21.53.32.07.12.07.66-.17 1.34z"/></svg>
+        Quero essa gestão na minha clínica
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5. RESULTADOS ==================== -->
+<section class="sec res" id="resultados">
+  <div class="wrap res-in">
+    <div data-rv>
+      <h2>Resultados<span class="sub">que falam por si</span></h2>
+      <p class="lead">Clínicas que decidiram ter uma gestão profissional alcançaram resultados reais.</p>
+    </div>
+
+    <div class="res-panel" data-rv>
+      <div class="res-item">
+        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 3.5 3.5L21 6"/><path d="M15 6h6v6"/></svg></span>
+        <div><span class="n gold">+37%</span><p>Aumento médio no faturamento</p></div>
+      </div>
+      <div class="res-item">
+        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-9-9v9z"/></svg></span>
+        <div><span class="n gold">−28%</span><p>Redução média nos custos operacionais</p></div>
+      </div>
+      <div class="res-item">
+        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0114 0"/></svg></span>
+        <div><span class="n gold">+90%</span><p>Satisfação dos nossos clientes</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 6. DEPOIMENTOS ==================== -->
+<section class="sec dep" id="depoimentos">
+  <div class="wrap">
+    <h2 class="kicker" data-rv>Quem já transformou a gestão com a KÊS</h2>
+
+    <div class="dep-grid">
+      <figure class="quote" data-rv style="margin:0">
+        <span class="qm" aria-hidden="true">“</span>
+        <blockquote style="margin:0"><p>A KÊS trouxe clareza para nossos números e organizou processos que estavam travando nosso crescimento. Hoje temos <em>mais lucro</em> e mais tempo para focar nos pacientes.</p></blockquote>
+        <figcaption class="who">
+          <span class="av" aria-hidden="true">AM</span>
+          <span><b>Dra. Aline Morais</b><span>Clínica Harmonia</span></span>
+        </figcaption>
+      </figure>
+
+      <figure class="quote" data-rv style="margin:0">
+        <span class="qm" aria-hidden="true">“</span>
+        <blockquote style="margin:0"><p>O suporte da KÊS foi essencial para estruturarmos nossa clínica <em>do jeito certo</em>. Indicadores, metas e uma equipe muito mais alinhada.</p></blockquote>
+        <figcaption class="who">
+          <span class="av" aria-hidden="true">FA</span>
+          <span><b>Dr. Felipe Andrade</b><span>Instituto Viver Bem</span></span>
+        </figcaption>
+      </figure>
+
+      <figure class="quote" data-rv style="margin:0">
+        <span class="qm" aria-hidden="true">“</span>
+        <blockquote style="margin:0"><p>Profissionais extremamente competentes e atenciosos. A KÊS faz parte do nosso <em>crescimento todos os dias</em>.</p></blockquote>
+        <figcaption class="who">
+          <span class="av" aria-hidden="true">JR</span>
+          <span><b>Dra. Juliana Reis</b><span>Clínica Essence</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 7. CTA FINAL ==================== -->
+<section class="cta" id="contato">
+  <div class="wrap cta-in">
+    <div data-rv>
+      <h2>Vamos elevar os resultados da sua clínica <span class="gold">juntos?</span></h2>
+      <p class="lead">Fale com um especialista e descubra como a KÊS Assessoria pode levar sua clínica para o próximo nível.</p>
+
+      <div class="cta-btns">
+        <a class="btn btn-gold" data-wa data-cta="final-whatsapp" href="#" rel="noopener" target="_blank">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.24-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16 0 .38-.06.6.46.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.73 1.2 1.56 1.95 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.63.77 1.9.91.28.14.46.21.53.32.07.12.07.66-.17 1.34z"/></svg>
+          Falar com especialista
+        </a>
+        <a class="btn btn-ghost" data-agenda data-cta="final-agendamento" href="#" rel="noopener" target="_blank">Agendar diagnóstico gratuito</a>
+      </div>
+    </div>
+
+    <!-- PLACEHOLDER: troque por <img src="assets/sala-reuniao.jpg" alt="Sala de reunião da KÊS Assessoria" loading="lazy" decoding="async"> -->
+    <div class="amb" data-rv>
+      <svg class="amb-svg" viewBox="0 0 760 520" role="img" aria-label="Ambiente corporativo da KÊS Assessoria — imagem ilustrativa">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241d16"/><stop offset="1" stop-color="#0d0b09"/></linearGradient>
+          <radialGradient id="cglow" cx="50%" cy="40%" r="55%"><stop offset="0" stop-color="#c9a56a" stop-opacity=".3"/><stop offset="1" stop-color="#c9a56a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="760" height="520" fill="url(#cg)"/>
+        <rect width="760" height="520" fill="url(#cglow)"/>
+        <g stroke="#c9a56a" stroke-opacity=".2" fill="none" stroke-width="1.1">
+          <rect x="60" y="60" width="640" height="300" rx="6"/>
+          <path d="M180 400h400M240 400v70M520 400v70"/>
+        </g>
+        <text x="380" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="56" fill="#c9a56a" opacity=".26" letter-spacing="9">KÊS</text>
+        <text x="380" y="248" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c9a56a" opacity=".3" letter-spacing="10">ASSESSORIA</text>
+      </svg>
+      <span class="ph-tag">Placeholder · ambiente KÊS</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== 8. FOOTER ==================== -->
+<footer class="ft">
+  <div class="wrap ft-in">
+    <a class="logo" href="#hero" aria-label="KÊS Assessoria"><b>KÊS</b><span>ASSESSORIA</span></a>
+
+    <nav class="ft-links" aria-label="Redes e contato">
+      <a href="https://instagram.com/kesassessoria" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.linkedin.com/company/kesassessoria" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 102.5 6 2.5 2.5 0 004.98 3.5zM3 8.98h4V21H3zM9.5 8.98h3.83v1.64h.05a4.2 4.2 0 013.78-2.08c4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.44c0-1.3-.02-2.97-1.81-2.97s-2.09 1.41-2.09 2.87V21h-4z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:contato@kesassessoria.com.br">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        E-mail
+      </a>
+    </nav>
+
+    <small>© <span id="yr">2026</span> KÊS Assessoria. Todos os direitos reservados.</small>
+  </div>
+</footer>
+
+<!-- CTA flutuante mobile -->
+<div class="float" id="float">
+  <a class="btn btn-gold" data-wa data-cta="float-whatsapp" href="#" rel="noopener" target="_blank">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.24-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16 0 .38-.06.6.46.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.73 1.2 1.56 1.95 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.63.77 1.9.91.28.14.46.21.53.32.07.12.07.66-.17 1.34z"/></svg>
+    Falar com especialista
+  </a>
+</div>
+
+<script>
+(function () {
+  var C = window.KES_CONFIG;
+  document.documentElement.classList.add('js');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* --- monta os links a partir do CONFIG --- */
+  var waHref = 'https://wa.me/' + C.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(C.WHATSAPP_MESSAGE);
+  [].forEach.call(document.querySelectorAll('[data-wa]'), function (a) { a.href = waHref; });
+  [].forEach.call(document.querySelectorAll('[data-agenda]'), function (a) { a.href = C.SCHEDULING_URL; });
+
+  /* --- eventos de conversão em QUALQUER CTA --- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-cta]');
+    if (!el) return;
+    var canal = el.hasAttribute('data-agenda') ? 'agendamento' : 'whatsapp';
+    var payload = {
+      content_name: 'LP Clinicas KES',
+      content_category: canal,
+      cta_id: el.getAttribute('data-cta'),
+      value: 0,
+      currency: 'BRL'
+    };
+    window.kesTrack('Lead', payload);
+    window.kesTrack('Contact', payload);
+  }, true);
+
+  /* --- menu mobile --- */
+  var b = document.getElementById('burger'), m = document.getElementById('mnav');
+  b.addEventListener('click', function () {
+    var open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    m.classList.toggle('open', !open);
+  });
+  [].forEach.call(m.querySelectorAll('a'), function (a) {
+    a.addEventListener('click', function () { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
+  });
+
+  /* --- reveal --- */
+  var items = document.querySelectorAll('[data-rv]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    [].forEach.call(items, function (el) { io.observe(el); });
+  } else {
+    [].forEach.call(items, function (el) { el.classList.add('in'); });
+  }
+
+  /* --- CTA flutuante após o hero --- */
+  var fl = document.getElementById('float'), hero = document.querySelector('.hero');
+  window.addEventListener('scroll', function () {
+    fl.classList.toggle('on', window.scrollY > hero.offsetHeight * .85);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
