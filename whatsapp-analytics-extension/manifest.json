@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Atendimento Analytics (KeS)",
+  "version": "1.0.0",
+  "description": "Analisa conversas do WhatsApp Web com IA (texto e áudio): métricas de agendamento, orçamento, comparecimento, venda e público de origem dos anúncios.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "sidePanel",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content/scraper.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "panel/panel.html"
+  },
+  "options_page": "options/options.html",
+  "action": {
+    "default_title": "WhatsApp Atendimento Analytics — clique para abrir o painel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

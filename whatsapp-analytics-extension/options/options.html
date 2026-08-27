@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Configurações — WhatsApp Atendimento Analytics</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      color: #1c2430;
+      background: #f5f6f8;
+      margin: 0;
+      padding: 24px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 18px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e3e7ee;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 14px; margin-top: 0; }
+    label { display: block; margin-bottom: 12px; color: #6b7686; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 4px;
+      border: 1px solid #e3e7ee;
+      border-radius: 6px;
+      font: inherit;
+      color: #1c2430;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .hint { font-size: 12px; color: #9aa4b2; margin-top: 3px; }
+    button {
+      font: inherit;
+      background: #14876b;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 22px;
+      cursor: pointer;
+    }
+    #saved { color: #14876b; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>WhatsApp Atendimento Analytics — Configurações</h1>
+
+    <div class="card">
+      <h2>Chaves de API</h2>
+      <label>Chave da Claude API (Anthropic)
+        <input type="password" id="anthropicApiKey" placeholder="sk-ant-...">
+        <div class="hint">Usada na análise das conversas. Obtenha em console.anthropic.com.</div>
+      </label>
+      <label>Chave da OpenAI
+        <input type="password" id="openaiApiKey" placeholder="sk-...">
+        <div class="hint">Necessária para transcrever os áudios (Whisper). Também pode ser usada na análise.</div>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Modelos</h2>
+      <label>Provedor da análise
+        <select id="analysisProvider">
+          <option value="anthropic">Claude (Anthropic) — recomendado</option>
+          <option value="openai">OpenAI (GPT)</option>
+        </select>
+      </label>
+      <label>Modelo Claude
+        <input type="text" id="anthropicModel" placeholder="claude-opus-5">
+      </label>
+      <label>Modelo OpenAI (análise)
+        <input type="text" id="openaiModel" placeholder="gpt-4o">
+      </label>
+      <label>Modelo de transcrição (OpenAI)
+        <input type="text" id="transcriptionModel" placeholder="gpt-4o-mini-transcribe">
+        <div class="hint">Alternativa: whisper-1 (usada automaticamente como plano B).</div>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Contexto do negócio</h2>
+      <label>Descreva o negócio para a IA
+        <textarea id="businessContext" placeholder="Ex.: Clínica odontológica do Dr. Roberto em Fortaleza. Atendimento comercial busca agendar avaliação. 'Comprar' significa fechar o tratamento. Orçamentos são enviados após a avaliação presencial…"></textarea>
+        <div class="hint">Quanto mais contexto (o que é agendamento, o que é venda, ticket médio, objeções comuns), mais precisa a análise.</div>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Públicos dos anúncios (mensagem automática 1–5)</h2>
+      <label>Público 1 <input type="text" id="aud1" placeholder="Ex.: Implante — público frio"></label>
+      <label>Público 2 <input type="text" id="aud2" placeholder="Ex.: Lentes de contato dental"></label>
+      <label>Público 3 <input type="text" id="aud3" placeholder="Ex.: Remarketing"></label>
+      <label>Público 4 <input type="text" id="aud4" placeholder=""></label>
+      <label>Público 5 <input type="text" id="aud5" placeholder=""></label>
+    </div>
+
+    <button id="save">Salvar</button><span id="saved"></span>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

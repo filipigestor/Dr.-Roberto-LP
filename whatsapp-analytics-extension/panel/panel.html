@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento Analytics</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>WhatsApp Atendimento Analytics</h1>
+    <button id="btn-options" class="ghost" title="Configurações">⚙️</button>
+  </header>
+
+  <section class="card controls">
+    <h2>Nova análise</h2>
+    <label>Período
+      <select id="period">
+        <option value="today">Hoje</option>
+        <option value="yesterday">Ontem</option>
+        <option value="7d" selected>Últimos 7 dias</option>
+        <option value="30d">Últimos 30 dias</option>
+        <option value="custom">Personalizado</option>
+      </select>
+    </label>
+    <div id="custom-range" class="row hidden">
+      <label>De <input type="date" id="date-from"></label>
+      <label>Até <input type="date" id="date-to"></label>
+    </div>
+    <label>Máx. de conversas <input type="number" id="max-chats" value="30" min="1" max="500"></label>
+    <label class="check"><input type="checkbox" id="capture-audio" checked> Transcrever áudios (usa OpenAI)</label>
+    <div class="row">
+      <button id="btn-start" class="primary">▶ Iniciar análise</button>
+      <button id="btn-stop" class="danger hidden">■ Parar</button>
+    </div>
+    <div id="status" class="status hidden"></div>
+  </section>
+
+  <section class="card">
+    <div class="row space-between">
+      <h2>Métricas do período</h2>
+      <div>
+        <button id="btn-export" class="ghost" title="Exportar CSV">⬇ CSV</button>
+        <button id="btn-clear" class="ghost" title="Limpar resultados">🗑</button>
+      </div>
+    </div>
+    <div id="metrics" class="metrics-grid"></div>
+    <h3>Funil de conversão</h3>
+    <div id="funnel"></div>
+    <h3>Por público (segmentação dos anúncios)</h3>
+    <div id="audiences"></div>
+  </section>
+
+  <section class="card">
+    <h2>Conversas analisadas <span id="conv-count" class="muted"></span></h2>
+    <input type="search" id="filter" placeholder="Filtrar por nome, status, público…">
+    <div id="conversations"></div>
+  </section>
+
+  <script src="panel.js"></script>
+</body>
+</html>
